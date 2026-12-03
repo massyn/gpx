@@ -56,6 +56,20 @@ def test_saved_splits_survive_a_reload(tmp_path: Path) -> None:
     assert lons(gpx_utils.read_gpx(path)["trackpoints"]) == lons(data["trackpoints"])
 
 
+def test_trimmed_track_is_written_to_the_file_and_moves_the_metadata_time(tmp_path: Path) -> None:
+    path = write(
+        tmp_path,
+        TWO_TRACKS.replace("<trk><name>First", "<metadata><time>2026-09-12T23:00:00Z</time></metadata><trk><name>First", 1),
+    )
+    trackpoints = gpx_utils.read_gpx(path)["trackpoints"]
+
+    gpx_utils.apply_track(path, trackpoints[1:3])  # drop the first point, keep up to the segment break
+
+    gpx = gpxpy.parse(path.read_text(encoding="utf-8"))
+    assert [p.longitude for p in gpx.tracks[0].segments[0].points] == [153.01]
+    assert gpx.time.isoformat() == "2026-09-12T23:01:00+00:00"
+
+
 def test_apply_track_does_not_duplicate_other_tracks(tmp_path: Path) -> None:
     path = write(tmp_path)
     data = gpx_utils.read_gpx(path)
