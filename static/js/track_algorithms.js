@@ -192,8 +192,16 @@ const trackAlgorithms = (() => {
     return [...track.slice(0, fromIdx), ...route, ...track.slice(Math.max(fromIdx, toIdx) + 1)];
   }
 
+  // Keep only points number `first` to `last` (inclusive, counting real points and ignoring break markers),
+  // so a trim never leaves a break marker dangling at either end.
+  function trim(track, first, last) {
+    let n = -1;
+    const kept = track.filter(p => p._break || (++n >= first && n <= last));
+    return joinSegments(segments(kept));
+  }
+
   return {
-    haversineM, segments, joinSegments, pointCount, distanceKm, smooth,
+    haversineM, segments, joinSegments, pointCount, distanceKm, smooth, trim,
     detectStops, mergeNearbyStops, flattenStop, detectGaps, inZone, stripZone, spliceRoute,
   };
 })();

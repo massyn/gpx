@@ -196,6 +196,11 @@ def apply_track(filepath: Path, trackpoints: list[dict]) -> None:
     if current.points:
         track.segments.append(current)
 
+    # The file list dates a ride from the metadata time, which would be stale after trimming its start.
+    start = track.get_time_bounds().start_time
+    if gpx.time and start:
+        gpx.time = start
+
     save(filepath, gpx)
 
 

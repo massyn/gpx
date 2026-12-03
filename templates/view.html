@@ -107,6 +107,29 @@
   </div>
 </div>
 
+{# Trim #}
+<div class="panel mb-4 p-3">
+  <h2 class="h5 text-amber mb-3">Trim</h2>
+  <div id="trimEmpty" class="text-muted small d-none">The track needs at least two points to trim.</div>
+  <div id="trimControls">
+    <div class="row g-3 align-items-center mb-2">
+      <div class="col-md-6">
+        <label class="form-label small mb-1" for="trimStart">Start: <span id="trimStartLabel" class="text-muted"></span></label>
+        <input type="range" class="form-range" id="trimStart" min="0" value="0">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small mb-1" for="trimEnd">End: <span id="trimEndLabel" class="text-muted"></span></label>
+        <input type="range" class="form-range" id="trimEnd" min="0" value="0">
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-amber btn-sm" id="trimSave" disabled>Save trim</button>
+      <button class="btn btn-outline-secondary btn-sm" id="trimReset" disabled>Reset</button>
+      <small class="text-muted" id="trimSummary">Drag the handles to choose what to keep. Removed parts show in red on the map.</small>
+    </div>
+  </div>
+</div>
+
 {# Clean up #}
 <div class="panel mb-4">
   <div class="d-flex align-items-center gap-2 px-3 pt-3 pb-2">
@@ -341,6 +364,7 @@
 <script src="{{ url_for('static', filename='js/waypoint_preview.js') }}"></script>
 <script src="{{ url_for('static', filename='js/waypoints.js') }}"></script>
 <script src="{{ url_for('static', filename='js/cleanup.js') }}"></script>
+<script src="{{ url_for('static', filename='js/trim.js') }}"></script>
 <script src="{{ url_for('static', filename='js/versions.js') }}"></script>
 <script>editor.start();</script>
 {% endblock %}
